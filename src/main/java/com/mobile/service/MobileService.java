@@ -15,17 +15,19 @@ import com.mobile.binding.MobileResponse;
 
 public interface MobileService {
 	
-	public MobileResponse  saveDataInfo(MobileRequest request);
+	public MobileResponse  save(MobileRequest request);
 	
-	public MobileResponse getId(Integer id);
+	public MobileResponse getById(Integer id);
 	
-	public MobileResponse  updededData(MobileRequest request,Integer id);
+	public MobileResponse  updateById(MobileRequest request,Integer id);
 	
-	public MobileResponse deleteIddata(Integer id);
+	public MobileResponse deleteById(Integer id);
 	
 	public List<MobileResponse> getAllData();
 	
-	public ResponseEntity<FlipkartResponse> saveData(FlipkartRequest request);
+	
+	
+	//public ResponseEntity<FlipkartResponse> createFlipkart(FlipkartRequest request);
 	
 	public ResponseEntity<FlipkartResponse> getIdFlipkart(Integer id);
 	
@@ -35,6 +37,8 @@ public interface MobileService {
 	
 
 	public ResponseEntity<List<FlipkartResponse>>  getAlldata();
+	
+	FlipkartResponse createFlipkart(FlipkartRequest request);
 	
 	
 	

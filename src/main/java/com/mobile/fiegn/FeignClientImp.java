@@ -15,11 +15,11 @@ import com.mobile.binding.FlipkartRequest;
 import com.mobile.binding.FlipkartResponse;
 
 
-@FeignClient(name="order",url="http://localhost:8081")
+@FeignClient(name="Flipkart",url="http://localhost:7071/api/flipkart")
 public interface FeignClientImp {
 	
-	@PostMapping("/saveData")
-	public ResponseEntity<FlipkartResponse> saveData(@RequestBody FlipkartRequest request);
+	@PostMapping("/createFlipkart")
+	public ResponseEntity<FlipkartResponse> createFlipkart(@RequestBody FlipkartRequest request) ;
 	
 	@GetMapping("/getId/{id}")
 	public ResponseEntity<FlipkartResponse> getIdFlipkart(@PathVariable Integer id);

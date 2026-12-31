@@ -37,7 +37,7 @@ public class MobileServiceImp implements MobileService {
 	}
 
 	@Override
-	public MobileResponse saveDataInfo(MobileRequest request) {
+	public MobileResponse save(MobileRequest request) {
 		Mobile mobile = new Mobile();
 		BeanUtils.copyProperties(request, mobile);
 		
@@ -48,19 +48,71 @@ public class MobileServiceImp implements MobileService {
 	}
 
 	@Override
-	public MobileResponse getId(Integer id) {
+	public MobileResponse getById(Integer id) {
+		Optional<Mobile> byId = mobileRepo.findById(id);
+		if(byId.isPresent()) {
+			Mobile mobile = byId.get();
+			
+			MobileResponse mobileResponse = new  MobileResponse();
+			BeanUtils.copyProperties(mobile, mobileResponse);
+			return mobileResponse;
+		}else {
+			return null;
+			
+		}
+	}
+
+	@Override
+	public MobileResponse updateById(MobileRequest request, Integer id) {
+		
+		Optional<Mobile> byId = mobileRepo.findById(id);
+		if(byId.isPresent()) {
+			Mobile mobile = byId.get();
+			
+			
+			if(request.getBrandName()!=null && !(request.getBrandName().isBlank())) {
+				mobile.setBrandName(request.getBrandName());
+				
+			}
+			
+			if(request.getBattry()!=null && !(request.getBattry().isEmpty())) {
+				mobile.setBattry(request.getBattry());
+			}
+			
+			if(request.getCamera()!=null && !(request.getCamera().isEmpty())) {
+				mobile.setCamera(request.getCamera());
+			}
+			
+			if(request.getMobileModel() !=null && !(request.getMobileModel().isEmpty())) {
+				mobile.setMobileModel(request.getMobileModel());
+			}
+			
+			if(request.getPrice()!=null) {
+				mobile.setPrice(request.getPrice());
+				
+			}
+			
+			if(request.getMobileTyupe()!=null && !(request.getMobileTyupe().isEmpty())) {
+				mobile.setMobileTyupe(request.getMobileTyupe());
+			}
+			
+			if(request.getProcessor()!=null && !(request.getProcessor().isEmpty())) {
+				mobile.setProcessor(request.getProcessor());
+			}
+			
+			MobileResponse mobileResponse = new  MobileResponse();
+			BeanUtils.copyProperties(mobile, mobileResponse);
+			return mobileResponse;
+		}else {
+			return null;
+			
+		}
+		
 	
-		return null;
 	}
 
 	@Override
-	public MobileResponse updededData(MobileRequest request, Integer id) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public MobileResponse deleteIddata(Integer id) {
+	public MobileResponse deleteById(Integer id) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -72,10 +124,15 @@ public class MobileServiceImp implements MobileService {
 	}
 	
 	
-	public ResponseEntity<FlipkartResponse> saveData(FlipkartRequest request){
-		ResponseEntity<FlipkartResponse> saveData2 = feignClientImp.saveData(request);
-		return saveData2;
-		
+//	public ResponseEntity<FlipkartResponse> createFlipkart(FlipkartRequest request){
+//		ResponseEntity<FlipkartResponse> saveData2 = feignClientImp.createFlipkart(request);
+//		return saveData2;
+//		
+//	}
+	
+	public FlipkartResponse createFlipkart(FlipkartRequest request) {
+		ResponseEntity<FlipkartResponse> flipkart = feignClientImp.createFlipkart(request);
+		return flipkart.getBody();
 	}
 	
 	public String  deleteData(Integer id) {
